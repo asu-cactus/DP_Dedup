@@ -31,6 +31,7 @@ Our Past Related Paper: Zhou, Lixi, Jiaqing Chen, Amitabh Das, Hong Min, Lei Yu,
 - [Baseline - Dedup](#baseline---dedup)
 - [Plotting results](#plotting-results)
 - [Reproducibility Statement](#reproducibility-statement)
+- [Accuracy-Optimized Deduplication (IAOD and FCS)](#accuracy-optimized-deduplication-iaod-and-fcs)
 ## System Requirements
 The training of the ViT-large model with a big batch size 50 needs a GPU with memory size 40 GB. 
 Inferencing with a batch size 16 will need about 11 GB GPU memory for ViT-large, 6 GB GPU memory for Roberta-base and 5 GB GPU memory for ResNet152.
@@ -271,3 +272,6 @@ The training process and deduplication process are not fully deterministic, so t
 2. In the sensitivity measurement step, some weights have near-zero gradients, which causes an unrecognizable difference between some weights, so the order of the sorted blocks based on sensitivity may vary in different runs. 
    
 Note: the overall compression ratio computation is for the cases of a single base model. For the cases of multiple base models, the logic is not implemented in the script, but one can read the number of base models, block size, number of original weights per model, total number of new blocks, and the number of "untouched_weights" (parameters that are smaller than the block size, such as bias terms) to compute the overall compression ratio in the following way: compression_ratio = (original_weight_per_model x num_base_models + block_size x num_new_blocks + num_untouched_weights) / (original_weight_per_model x num_of_all_models)
+
+## Accuracy-Optimized Deduplication (IAOD and FCS)
+The journal version of the paper adds accuracy-optimized deduplication: deduplicating a target model against a higher-budget base model to raise its accuracy while saving storage. The code (IAOD, Fair Cluster Selection, and the target-start, merging and fine-tuning baselines) and the instructions to run it are in [`accuracy_optimized/`](accuracy_optimized/README.md).
